@@ -1,0 +1,30 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Datasets (large files)
+train/
+test/
+yolo_dataset/
+yolo_dataset_grouped/
+
+# Training outputs and model weights
+results/
+runs/
+*.pt
+*.pth
+*.onnx
+
+# Dataset audit reports and generated previews
+near_duplicate_report.txt
+similarity_clusters.csv
+cross_split_cluster_samples.jpg
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
