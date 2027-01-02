@@ -1,14 +1,40 @@
-# Amharic Sign Language Recognition
+# AI-Powered Real-Time Communication Platform Between Deaf and Hearing People
 
-An academic Machine Learning project using computer vision and YOLO object detection to recognize Amharic sign-language hand characters.
+## 1. Project Overview
 
-## Project Overview
+This project aims to develop an AI-powered real-time communication platform that connects deaf individuals who communicate using Amharic Sign Language with hearing individuals who do not understand sign language.
 
-This project develops a computer vision model that detects and classifies Amharic sign-language hand characters.
+The platform aims to make two-way communication possible through real-time video communication and artificial intelligence.
 
-The project includes dataset preparation, YOLO model training, independent test evaluation, and real-time webcam detection.
+The system is designed around two communication directions:
 
-## Technologies
+**Deaf to Hearing:**
+- A deaf person communicates using Amharic Sign Language through their camera.
+- Computer vision and deep learning recognize the performed signs.
+- The recognized signs are converted into readable text for the hearing person.
+
+**Hearing to Deaf:**
+- A hearing person responds using text or voice.
+- Voice responses can be converted into text.
+- The platform aims to provide visual sign-language representations of messages for deaf users.
+
+The ultimate goal is to reduce communication barriers and make communication more accessible.
+
+## 2. General Objective
+
+To design and develop an AI-powered real-time communication platform that enables deaf and hearing individuals to communicate through Amharic Sign Language recognition, text conversion, and accessible communication technologies.
+
+## 3. Specific Objectives
+
+- Prepare and validate an Amharic Sign Language dataset.
+- Develop a deep-learning model to recognize selected sign-language gestures.
+- Implement real-time sign detection using a webcam.
+- Explore continuous sign recognition and sign-to-text conversion.
+- Develop a two-person real-time video communication interface.
+- Support communication through text and voice.
+- Explore converting text messages into visual sign-language representations.
+
+## 4. Technologies
 
 - Python
 - PyTorch
@@ -17,9 +43,9 @@ The project includes dataset preparation, YOLO model training, independent test 
 - XML annotations
 - Pascal VOC and YOLO dataset formats
 
-## Dataset
+## 5. Dataset Preparation
 
-The project uses the **Amharic Sign Language Data Sets** dataset.
+The project uses the Amharic Sign Language Data Sets dataset.
 
 Dataset preparation includes:
 
@@ -33,33 +59,39 @@ The prepared dataset preserves 11 original annotation classes, including `CHE` a
 
 Dataset images and generated training artifacts are not included in this repository.
 
-## Project Structure
+## 6. Project Structure
 
 ```text
 Amharic_Sign_Language/
-├── scripts/
-│   ├── analyze_similarity_clusters.py
-│   ├── build_grouped_dataset.py
-│   ├── check_near_duplicates.py
-│   ├── inspect_annotations.py
-│   ├── inspect_cluster_metadata.py
-│   ├── inspect_cross_split_clusters.py
-│   ├── inspect_duplicate_pairs.py
-│   ├── live_detection.py
-│   ├── prepare_yolo_dataset.py
-│   └── train_baseline.py
-├── results/
-├── runs/
-├── yolo_dataset/
-├── yolo_dataset_grouped/
-├── webcam_demo.png
-├── .gitignore
-└── README.md
+|
+|-- scripts/
+|   |-- analyze_similarity_clusters.py
+|   |-- build_grouped_dataset.py
+|   |-- check_near_duplicates.py
+|   |-- inspect_annotations.py
+|   |-- inspect_cluster_metadata.py
+|   |-- inspect_cross_split_clusters.py
+|   |-- inspect_duplicate_pairs.py
+|   |-- live_detection.py
+|   |-- prepare_yolo_dataset.py
+|   |-- train_baseline.py
+|
+|-- results/
+|-- runs/
+|-- yolo_dataset/
+|-- yolo_dataset_grouped/
+|-- webcam_demo.png
+|-- .gitignore
+|-- README.md
 ```
 
-## Model Evaluation
+## 7. Model Development and Evaluation
 
-The YOLO11n baseline model was evaluated on the independent test split of the grouped dataset.
+The project currently uses the YOLO11n object detection model to recognize 11 labeled sign classes.
+
+The baseline model was evaluated on the independent test split of the grouped dataset.
+
+### Test Evaluation Results
 
 | Metric | Result |
 |---|---:|
@@ -72,7 +104,7 @@ The YOLO11n baseline model was evaluated on the independent test split of the gr
 | Image size | 320 |
 | Average inference time | 13.7 ms/image |
 
-### Per-class mAP@50-95
+### Per-Class mAP@50-95
 
 | Class | mAP@50-95 |
 |---|---:|
@@ -90,13 +122,20 @@ The YOLO11n baseline model was evaluated on the independent test split of the gr
 
 ### Evaluation Artifacts
 
-Evaluation generated precision, recall, F1 and PR curves, confusion matrices, and prediction comparisons.
+Evaluation generated:
 
-Results directory: `runs/detect/results/final_test_evaluation`
+- Precision and recall curves.
+- F1 and PR curves.
+- Confusion matrices.
+- Prediction and ground-truth comparisons.
 
-## Live Webcam Demonstration
+Results directory:
 
-The trained YOLO11n model supports real-time sign detection through a webcam.
+`runs/detect/results/final_test_evaluation`
+
+## 8. Live Webcam Demonstration
+
+The trained YOLO11n model supports live sign detection through a webcam.
 
 ![Live webcam sign detection](webcam_demo.png)
 
@@ -107,7 +146,7 @@ The application displays:
 - Detection bounding box.
 - A message when no sign is detected.
 
-### Run the Application
+### Running the Application
 
 Install the required packages:
 
@@ -127,34 +166,54 @@ python scripts/live_detection.py
 
 Press `Q` to exit the webcam window.
 
-## Current Progress
+## 9. Current Development Progress
 
-- [x] Dataset structure inspection
-- [x] XML annotation validation
-- [x] YOLO dataset preparation
-- [x] Similarity and duplicate analysis
-- [x] Group-aware dataset splitting
-- [x] Grouped dataset validation
-- [x] YOLO11n baseline model training
-- [x] Independent model evaluation
-- [x] Real-time webcam detection
-- [x] Project documentation
+- [x] Dataset structure inspection.
+- [x] XML annotation validation.
+- [x] YOLO dataset preparation.
+- [x] Similarity and duplicate analysis.
+- [x] Group-aware dataset splitting.
+- [x] Grouped dataset validation.
+- [x] YOLO11n baseline model training.
+- [x] Independent model evaluation.
+- [x] Real-time webcam sign detection.
+- [x] Project documentation.
 
-## Important Limitations
+## 10. Planned System Development
 
-This project currently focuses on image-based hand-character detection. It is not yet a continuous sign-language translation system.
+### 10.1 Continuous Sign Language Recognition
+
+Extend individual gesture detection toward recognizing sequences of signs and constructing meaningful messages.
+
+### 10.2 Sign-to-Text Conversion
+
+Convert recognized Amharic Sign Language gestures into readable text for hearing users.
+
+### 10.3 Real-Time Video Communication
+
+Develop a platform that allows deaf and hearing users to connect remotely through video calls.
+
+### 10.4 Two-Way Communication
+
+Enable hearing users to respond through text or voice and provide accessible responses for deaf users.
+
+### 10.5 Text-to-Sign Representation
+
+Explore using recorded sign-language videos or animations to represent messages visually.
+
+## 11. Important Limitations
+
+The current implementation focuses on detecting individual hand-character classes from webcam frames.
+
+It does not yet perform continuous sign-language sentence recognition, complete sign-language translation, or two-person video communication.
 
 The evaluation metrics describe performance on the prepared test dataset and do not guarantee equivalent accuracy in all real-world webcam conditions.
 
 The exact-similarity grouping helps reduce one form of data leakage but does not guarantee independence across signers or recording sessions.
 
-## Future Work
+## 12. Academic Purpose
 
-- Improve recognition accuracy.
-- Expand the dataset and class coverage.
-- Explore continuous sign-language recognition.
-- Develop a communication interface for Deaf and hearing users.
+This project explores how computer vision, deep learning, and real-time communication technologies can contribute to accessible communication in the Ethiopian context.
 
-## Academic Purpose
+Its long-term objective is to bridge communication between deaf and hearing people through an AI-powered real-time communication platform using Amharic Sign Language.
 
-Developed as a Machine Learning course project to explore computer vision and Amharic sign-language recognition.
