@@ -1,172 +1,65 @@
-\# Amharic Sign Language Recognition
+# Amharic Sign Language Recognition
 
+An academic Machine Learning project using computer vision and YOLO object detection to recognize Amharic sign-language hand characters.
 
+## Project Overview
 
-An academic Machine Learning project exploring computer vision for recognizing Amharic sign-language hand characters using YOLO object detection.
+This project develops a computer vision model that detects and classifies Amharic sign-language hand characters.
 
+The project includes dataset preparation, YOLO model training, independent test evaluation, and real-time webcam detection.
 
+## Technologies
 
-\## Project Overview
+- Python
+- PyTorch
+- Ultralytics YOLO11n
+- OpenCV
+- XML annotations
+- Pascal VOC and YOLO dataset formats
 
+## Dataset
 
-
-The goal of this project is to develop a computer vision model that detects and classifies hand-sign images.
-
-
-
-The current milestone focuses on image-based recognition using a labeled dataset. Future development may explore real-time webcam recognition and broader sign-language communication.
-
-
-
-\## Technologies
-
-
-
-\- Python
-
-\- PyTorch
-
-\- Ultralytics YOLO
-
-\- OpenCV
-
-\- XML annotations
-
-\- Pascal VOC and YOLO dataset formats
-
-
-
-\## Dataset
-
-
-
-The project uses the \*\*Amharic Sign Language Data Sets\*\* dataset.
-
-
+The project uses the **Amharic Sign Language Data Sets** dataset.
 
 Dataset preparation includes:
 
+- XML annotation inspection and validation.
+- Pascal VOC to YOLO format conversion.
+- Training, validation, and test organization.
+- Perceptual-hash similarity analysis.
+- Group-aware dataset splitting to reduce exact-similarity leakage.
 
-
-\- XML annotation inspection and validation.
-
-\- Pascal VOC to YOLO format conversion.
-
-\- Training, validation, and test organization.
-
-\- Perceptual-hash similarity analysis.
-
-\- Group-aware dataset splitting to reduce exact-similarity leakage.
-
-
-
-The current prepared dataset contains 11 distinct annotation labels. The 11 original annotation labels are preserved, including CHE and che, which have distinct original labels and visually different hand configurations.
-
-
+The prepared dataset preserves 11 original annotation classes, including `CHE` and `che`.
 
 Dataset images and generated training artifacts are not included in this repository.
 
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-Amharic\_Sign\_Language/
-
-â”œâ”€â”€ scripts/
-
-â”‚   â”œâ”€â”€ analyze\_similarity\_clusters.py
-
-â”‚   â”œâ”€â”€ build\_grouped\_dataset.py
-
-â”‚   â”œâ”€â”€ check\_near\_duplicates.py
-
-â”‚   â”œâ”€â”€ inspect\_annotations.py
-
-â”‚   â”œâ”€â”€ inspect\_cluster\_metadata.py
-
-â”‚   â”œâ”€â”€ inspect\_cross\_split\_clusters.py
-
-â”‚   â”œâ”€â”€ inspect\_duplicate\_pairs.py
-
-â”‚   â”œâ”€â”€ prepare\_yolo\_dataset.py
-
-â”‚   â””â”€â”€ train\_baseline.py
-
-â”œâ”€â”€ .gitignore
-
-â””â”€â”€ README.md
-
+Amharic_Sign_Language/
+├── scripts/
+│   ├── analyze_similarity_clusters.py
+│   ├── build_grouped_dataset.py
+│   ├── check_near_duplicates.py
+│   ├── inspect_annotations.py
+│   ├── inspect_cluster_metadata.py
+│   ├── inspect_cross_split_clusters.py
+│   ├── inspect_duplicate_pairs.py
+│   ├── live_detection.py
+│   ├── prepare_yolo_dataset.py
+│   └── train_baseline.py
+├── results/
+├── runs/
+├── yolo_dataset/
+├── yolo_dataset_grouped/
+├── webcam_demo.png
+├── .gitignore
+└── README.md
 ```
-
-
-
-\## Current Progress
-
-
-
-\- \[x] Dataset structure inspection
-
-\- \[x] XML annotation validation
-
-\- \[x] YOLO dataset preparation
-
-\- \[x] Similarity and duplicate analysis
-
-\- \[x] Group-aware dataset splitting
-
-\- \[x] Grouped dataset validation
-
-\- \[ ] Baseline model training
-
-\- \[ ] Model evaluation
-
-\- \[ ] Webcam-based recognition
-
-
-
-\## Important Limitations
-
-
-
-This project currently focuses on still-image hand-character detection. It is not yet a continuous sign-language translation system.
-
-
-
-The exact-similarity grouping helps reduce one form of data leakage but does not guarantee independence across signers or recording sessions.
-
-
-
-\## Future Work
-
-
-
-\- Train and evaluate a YOLO model.
-
-\- Improve recognition accuracy.
-
-\- Explore real-time webcam recognition.
-
-\- Investigate continuous sign-language recognition.
-
-\- Develop a communication interface for Deaf and hearing users.
-
-
-
-\## Academic Purpose
-
-
-
-Developed as a Machine Learning course project to explore computer vision and sign-language recognition.
-
 
 ## Model Evaluation
 
-The YOLO11n baseline model was evaluated on the independent test split
-of the grouped dataset.
+The YOLO11n baseline model was evaluated on the independent test split of the grouped dataset.
 
 | Metric | Result |
 |---|---:|
@@ -197,13 +90,71 @@ of the grouped dataset.
 
 ### Evaluation Artifacts
 
-The evaluation generated precision, recall, F1 and PR curves,
-confusion matrices, and validation prediction comparisons.
+Evaluation generated precision, recall, F1 and PR curves, confusion matrices, and prediction comparisons.
 
 Results directory: `runs/detect/results/final_test_evaluation`
 
-### Limitations
+## Live Webcam Demonstration
 
-These metrics describe performance on the prepared test dataset.
-They do not guarantee equivalent accuracy in real-world webcam
-conditions or on unseen signing environments.
+The trained YOLO11n model supports real-time sign detection through a webcam.
+
+![Live webcam sign detection](webcam_demo.png)
+
+The application displays:
+
+- Predicted sign class.
+- Confidence score.
+- Detection bounding box.
+- A message when no sign is detected.
+
+### Run the Application
+
+Install the required packages:
+
+```bash
+pip install ultralytics opencv-python
+```
+
+Ensure the trained model is available at:
+
+`results/baseline_yolo11n/weights/best.pt`
+
+Run:
+
+```bash
+python scripts/live_detection.py
+```
+
+Press `Q` to exit the webcam window.
+
+## Current Progress
+
+- [x] Dataset structure inspection
+- [x] XML annotation validation
+- [x] YOLO dataset preparation
+- [x] Similarity and duplicate analysis
+- [x] Group-aware dataset splitting
+- [x] Grouped dataset validation
+- [x] YOLO11n baseline model training
+- [x] Independent model evaluation
+- [x] Real-time webcam detection
+- [x] Project documentation
+
+## Important Limitations
+
+This project currently focuses on image-based hand-character detection. It is not yet a continuous sign-language translation system.
+
+The evaluation metrics describe performance on the prepared test dataset and do not guarantee equivalent accuracy in all real-world webcam conditions.
+
+The exact-similarity grouping helps reduce one form of data leakage but does not guarantee independence across signers or recording sessions.
+
+## Future Work
+
+- Improve recognition accuracy.
+- Expand the dataset and class coverage.
+- Explore continuous sign-language recognition.
+- Develop a communication interface for Deaf and hearing users.
+
+## Academic Purpose
+
+Developed as a Machine Learning course project to explore computer vision and Amharic sign-language recognition.
