@@ -60,7 +60,7 @@ Dataset preparation includes:
 
 
 
-The current prepared dataset contains 11 distinct annotation labels. Some labels differ only by capitalization; their semantic equivalence has not yet been established.
+The current prepared dataset contains 11 distinct annotation labels. The 11 original annotation labels are preserved, including CHE and che, which have distinct original labels and visually different hand configurations.
 
 
 
@@ -161,3 +161,49 @@ The exact-similarity grouping helps reduce one form of data leakage but does not
 
 
 Developed as a Machine Learning course project to explore computer vision and sign-language recognition.
+
+
+## Model Evaluation
+
+The YOLO11n baseline model was evaluated on the independent test split
+of the grouped dataset.
+
+| Metric | Result |
+|---|---:|
+| Test images | 268 |
+| Classes | 11 |
+| Precision | 99.4% |
+| Recall | 100% |
+| mAP@50 | 100% |
+| mAP@50-95 | 85.5% |
+| Image size | 320 |
+| Average inference time | 13.7 ms/image |
+
+### Per-class mAP@50-95
+
+| Class | mAP@50-95 |
+|---|---:|
+| CHE | 80.5% |
+| che | 85.3% |
+| gne | 83.2% |
+| ha | 90.6% |
+| he | 89.4% |
+| hhe | 83.5% |
+| ke | 77.9% |
+| le | 84.8% |
+| me | 90.3% |
+| ne | 85.7% |
+| qe | 89.2% |
+
+### Evaluation Artifacts
+
+The evaluation generated precision, recall, F1 and PR curves,
+confusion matrices, and validation prediction comparisons.
+
+Results directory: `runs/detect/results/final_test_evaluation`
+
+### Limitations
+
+These metrics describe performance on the prepared test dataset.
+They do not guarantee equivalent accuracy in real-world webcam
+conditions or on unseen signing environments.
